@@ -2,11 +2,11 @@
   "schemaVersion": 4,
   "name": "unifiedlil",
   "package": "@itslil/unified",
-  "measuredAt": "2026-10-03T18:02:15.444350+03:00",
+  "measuredAt": "2026-11-28T11:32:48.422Z",
   "compiler": {
-    "baseRevision": "f7d29bd9",
-    "binarySha256": "8ff44fabb92c949e68240ce6541038fd52e2f3c04d1a9ac470031e4238541c3a",
-    "hasLocalSourceChanges": true
+    "baseRevision": "3cbdfd53",
+    "binarySha256": "53867299fb54d3d46cfeea0889b202050dac90f85224ed821031d048285465a1",
+    "hasLocalSourceChanges": false
   },
   "upstream": {
     "package": "unified",
@@ -35,11 +35,11 @@
   },
   "scope": "Portable unified processor main entry. Original bundling preserves runtime names required by upstream VFile constructor-name checks; all minifier lanes pass the same 195 checks. Node and browser package variants are tested separately.",
   "machine": {
-    "cpu": "AMD EPYC 7763 64-Core Processor",
-    "logicalCpus": 8,
-    "memoryGiB": 15.6,
-    "os": "Linux-7.0.0-1014-azure-x86_64-with-glibc2.39",
-    "node": "v20.19.0"
+    "cpu": "Apple M3 Pro",
+    "logicalCpus": 12,
+    "memoryGiB": 18,
+    "os": "darwin-27.2.0-arm64",
+    "node": "v26.13.0"
   },
   "objectives": [
     {
@@ -49,13 +49,13 @@
         "artifact": "./comparison-artifacts/lilscript-raw.mjs",
         "sizes": {
           "raw": 11667,
-          "gzip9": 4580,
-          "brotli11": 4139
+          "gzip9": 4571,
+          "brotli11": 4133
         },
-        "sha256": "0d709918d46bf24fa4ad75e0c11dae06d20f0a37a681e34dd83463d0df2cdcf7",
-        "buildSeconds": 4.273918672988657,
+        "sha256": "428bfd870b4a1b99b9ed5abbb533b7b08e1ba371a955a5572587a4e422cb38d2",
+        "buildSeconds": 2.3308501660000185,
         "config": "./comparison-artifacts/lilscript-raw.toml",
-        "configSha256": "e2df4c3a7ce56901789ae088bcdb6ea1ec499d8e57cf89d1c7365cfffd593506"
+        "configSha256": "7719b81eba667ac28cce01f81b8b87f1412cdffd954ccd5d3801aeb8753b0de6"
       },
       "original": {
         "tool": "Oxc",
@@ -77,14 +77,14 @@
       "lilscript": {
         "artifact": "./comparison-artifacts/lilscript-gzip.mjs",
         "sizes": {
-          "raw": 12104,
-          "gzip9": 4457,
-          "brotli11": 4065
+          "raw": 12081,
+          "gzip9": 4456,
+          "brotli11": 4069
         },
-        "sha256": "cff6e76c13d73198bc5bd0a2f01df72ae9032d36070d6f15a87d18c8c4cabbcb",
-        "buildSeconds": 3.97267293400364,
+        "sha256": "2b510fcdb1954ee782e941447b6b996d027cf5502d26e34dbbddcb589396c546",
+        "buildSeconds": 2.477900416999997,
         "config": "./comparison-artifacts/lilscript-gzip.toml",
-        "configSha256": "5b50814d0e7b0d0d055c95d38fa47b71b3c7e8b3dbf7e7aa09548d90b36094b3"
+        "configSha256": "300d3ff1bf6b596bcf6d86badf5c8c005f5b54594f27770be71fc039bf1ffef1"
       },
       "original": {
         "tool": "Oxc",
@@ -98,7 +98,7 @@
         "sha256": "66979ab85cd0fa5ef71f4f8d7e7353bc682beeed2d897e196e920ecf1814be43",
         "buildSeconds": 0.18543344700000006
       },
-      "ratio": 0.84669452887538
+      "ratio": 0.8465045592705167
     },
     {
       "objective": "brotli",
@@ -106,14 +106,14 @@
       "lilscript": {
         "artifact": "./comparison-artifacts/lilscript-brotli.mjs",
         "sizes": {
-          "raw": 12033,
-          "gzip9": 4461,
-          "brotli11": 4041
+          "raw": 12098,
+          "gzip9": 4468,
+          "brotli11": 4045
         },
-        "sha256": "447e5510e4c7ce9273974d8fe80363d6224672eb1fefc378c71f277d8df3f94e",
-        "buildSeconds": 10.233320856990758,
+        "sha256": "4b4eead8ce0af7cab8547ec4e975a66e398739de8a1e68e80ddd993638a00d29",
+        "buildSeconds": 6.047413457999996,
         "config": "./comparison-artifacts/lilscript-brotli.toml",
-        "configSha256": "17c832d9358bf26e79b26a8e5dfdc7a4fb26c61a615b9f7a225198b6a101ca1e"
+        "configSha256": "da57356da1cf83a8851068fb4bb26d3917511798fe87beb5433cedb38ca8238a"
       },
       "original": {
         "tool": "Terser",
@@ -127,7 +127,7 @@
         "sha256": "f4e7c58b9e7719b087185b1b983ce99113c46a12b79569ad354027989b148bd4",
         "buildSeconds": 0.37951158399999996
       },
-      "ratio": 0.8434564809016907
+      "ratio": 0.844291379670215
     }
   ],
   "minifiers": [
@@ -269,5 +269,104 @@
         ]
       }
     ]
+  },
+  "variations": {
+    "compat": {
+      "label": "Original JS API (drop-in)",
+      "description": "Preserves exact upstream npm exports, public JS property names, and compatibility DX."
+    },
+    "native": {
+      "label": "LilScript-native (closed-world)",
+      "description": "LilScript-native closed-world surface: all library exports kept live, JS named-export & DX contract ceremony removed with full internal property mangling.",
+      "objectives": [
+        {
+          "objective": "raw",
+          "metric": "raw",
+          "lilscript": {
+            "artifact": "./comparison-artifacts/lilscript-native-raw.mjs",
+            "sizes": {
+              "raw": 11648,
+              "gzip9": 4561,
+              "brotli11": 4127
+            },
+            "sha256": "b3285ba6401f8f1d96555125dab7c36d6b64d1e6bb57fd18e98a3de373687cc2",
+            "buildSeconds": 2.658051875000005,
+            "config": "./comparison-artifacts/lilscript-native-raw.toml",
+            "configSha256": "e76ee7d27e7c3b744ed68c6521ea19bf1d623bfbe7c353c4cdf836bd94b0e377"
+          },
+          "original": {
+            "tool": "Oxc",
+            "version": "via Vite 8.2.1",
+            "artifact": "./comparison-artifacts/original-oxc.mjs",
+            "sizes": {
+              "raw": 14375,
+              "gzip9": 5264,
+              "brotli11": 4799
+            },
+            "sha256": "66979ab85cd0fa5ef71f4f8d7e7353bc682beeed2d897e196e920ecf1814be43",
+            "buildSeconds": 0.18543344700000006
+          },
+          "ratio": 0.8102956521739131
+        },
+        {
+          "objective": "gzip",
+          "metric": "gzip9",
+          "lilscript": {
+            "artifact": "./comparison-artifacts/lilscript-native-gzip.mjs",
+            "sizes": {
+              "raw": 12157,
+              "gzip9": 4438,
+              "brotli11": 4055
+            },
+            "sha256": "60a56a53e89f69b7d36de9299cd56fea606ef7b0a4b8310e00fd4a711b5b23d2",
+            "buildSeconds": 3.5317529159999683,
+            "config": "./comparison-artifacts/lilscript-native-gzip.toml",
+            "configSha256": "b9c5efbeece8da856d7f27e62972a00ab6c4f96d72abeb8d7cfc5ebf2974757d"
+          },
+          "original": {
+            "tool": "Oxc",
+            "version": "via Vite 8.2.1",
+            "artifact": "./comparison-artifacts/original-oxc.mjs",
+            "sizes": {
+              "raw": 14375,
+              "gzip9": 5264,
+              "brotli11": 4799
+            },
+            "sha256": "66979ab85cd0fa5ef71f4f8d7e7353bc682beeed2d897e196e920ecf1814be43",
+            "buildSeconds": 0.18543344700000006
+          },
+          "ratio": 0.8430851063829787
+        },
+        {
+          "objective": "brotli",
+          "metric": "brotli11",
+          "lilscript": {
+            "artifact": "./comparison-artifacts/lilscript-native-brotli.mjs",
+            "sizes": {
+              "raw": 12124,
+              "gzip9": 4452,
+              "brotli11": 4038
+            },
+            "sha256": "ec6277b074f5c39f7dd3ad7c5e5a6cdd71de3d12faa5f290d4dd69bfd7521dc1",
+            "buildSeconds": 5.377167958999984,
+            "config": "./comparison-artifacts/lilscript-native-brotli.toml",
+            "configSha256": "189a7d1ce43d1fd20135a0a65ef9fe55ea8ed22b67b1744a3d7b9b85d0d1ccb9"
+          },
+          "original": {
+            "tool": "Terser",
+            "version": "5.51.2",
+            "artifact": "./comparison-artifacts/original-terser.mjs",
+            "sizes": {
+              "raw": 14520,
+              "gzip9": 5267,
+              "brotli11": 4791
+            },
+            "sha256": "f4e7c58b9e7719b087185b1b983ce99113c46a12b79569ad354027989b148bd4",
+            "buildSeconds": 0.37951158399999996
+          },
+          "ratio": 0.8428303068252975
+        }
+      ]
+    }
   }
 }
